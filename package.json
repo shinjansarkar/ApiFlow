@@ -1,0 +1,15 @@
+{
+  "name": "api-guard-alerts",
+  "version": "1.0.0",
+  "description": "Alert handler for API Documentation Guard",
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@vercel/node": "^3.0.0",
+    "typescript": "^5.0.0"
+  }
+}

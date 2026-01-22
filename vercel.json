@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "maxLambdaSize": "15mb",
+        "runtime": "python3.11"
+      }
+    },
+    {
+      "src": "api/alerts/notify.ts",
+      "use": "@vercel/node"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/alerts/(.*)",
+      "dest": "api/alerts/notify.ts"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "api/index.py"
+    }
+  ],
+  "env": {
+    "ALERT_URL": "@alert_url",
+    "ENVIRONMENT": "production"
+  },
+  "functions": {
+    "api/index.py": {
+      "memory": 512,
+      "maxDuration": 10
+    },
+    "api/alerts/notify.ts": {
+      "memory": 128,
+      "maxDuration": 5
+    }
+  }
+}
